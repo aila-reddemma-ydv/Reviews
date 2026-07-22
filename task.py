@@ -10,3 +10,5 @@ for i in range(len(l)):
         else:
             stl.append(s)
 print(f"int list:{inl}\nstring list:{stl}")
+
+

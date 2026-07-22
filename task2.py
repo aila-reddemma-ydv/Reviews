@@ -24,31 +24,42 @@ class Product(ABC):
         self.__id=id
         self.name=name
         self.price=price
+
     def getId():
         return self.__id
+
     def setId(id):
         self.__id=id
+
     def getPrice():
         return self.price
+
     def setPrice(price):
         if price>0:
             self.price=price
+
     @abstractmethod
     def getFinalPrice(self):
         pass
+
 class Book(Product):
     def __init__(self,id,name,price):
         super().__init__(id,name,price)
+
     def getFinalPrice(self):
         return f"10% discount on book: {self.price-10}"
+
 class Electronics(Product):
     def __init__(self,id,name,price):
         super().__init__(id,name,price)
+
     def getFinalPrice(self):
         return f"5% discount on Electronics: {self.price-5}"
+
 class Clothing(Product):
     def __init__(self,id,name,price):
         super().__init__(id,name,price)
+        
     def getFinalPrice(self):
         return f"no discount on cloths: {self.price}"
 
