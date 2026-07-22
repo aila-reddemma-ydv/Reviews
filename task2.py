@@ -41,7 +41,6 @@ class Product(ABC):
     @abstractmethod
     def getFinalPrice(self):
         pass
-
 class Book(Product):
     def __init__(self,id,name,price):
         super().__init__(id,name,price)
