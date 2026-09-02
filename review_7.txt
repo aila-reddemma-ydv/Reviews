@@ -1,0 +1,25 @@
+hadoop version
+
+start-dfs.sh
+
+start-yarn.sh
+
+jps
+
+hdfs dfs -mkdir -p /review/input
+
+hdfs dfs -put /analysis.log /review/input
+
+hdfs fsck /review/input -files -blocks
+
+find $HADOOP_HOME -name "hadoop-streaming*.jar"
+
+hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar -input /review/input -output /review/output -mapper mapper.py -reducer reducer.py -file mapper.py -file reducer.py
+
+nano mapper.py
+
+nano reducer.py
+
+chmod +x mapper.py reducer.py
+
+hdfs dfs -cat /review/output/part-* | head -10
